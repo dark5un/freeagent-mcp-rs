@@ -1,0 +1,23 @@
+[package]
+name = "freeagent-mcp"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "freeagent-mcp"
+path = "src/main.rs"
+
+[lib]
+name = "freeagent_mcp"
+path = "src/lib.rs"
+
+[dependencies]
+rmcp = { version = "2", features = ["server", "transport-io"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1", features = ["full"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+schemars = "1.2"
+
+[dev-dependencies]
+wiremock = "0.6"
